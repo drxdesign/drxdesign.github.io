@@ -26,7 +26,7 @@ import SocialLinks from './SocialLinks.astro';
 
         <!-- Available badge -->
         <div class="reveal mb-8">
-          <span class="avail-badge" role="status" aria-label="Currently available for new projects">
+          <span class="avail-badge">
             <span class="avail-dot" aria-hidden="true"></span>
             Available for new projects
           </span>
@@ -44,14 +44,14 @@ import SocialLinks from './SocialLinks.astro';
 
         <!-- Role cycling -->
         <div class="reveal delay-200 flex items-center gap-3 mb-6">
-          <span class="text-[#5A5A5A] text-sm font-mono">~/role</span>
-          <span class="text-[#3A3A3A]">›</span>
+          <span class="text-[#8A8A8A] text-sm font-mono">~/role</span>
+          <span class="text-[#8A8A8A]">›</span>
           <span
             id="typingTarget"
             class="text-accent text-sm font-mono typing-cursor"
-            aria-live="polite"
-            aria-label="Web Developer"
-          ></span>
+            aria-hidden="true"
+          >Web Developer</span>
+          <span class="sr-only">Web Developer, UI Designer, Creative Coder, UX Thinker</span>
         </div>
 
         <p class="reveal delay-300 text-[#A0A0A0] text-base leading-relaxed mb-10 max-w-md">
@@ -76,7 +76,7 @@ import SocialLinks from './SocialLinks.astro';
         <div class="reveal delay-500 flex items-center gap-5">
           <SocialLinks />
           <div class="h-4 w-px bg-[#1A1A1A]" aria-hidden="true"></div>
-          <span class="text-[#3A3A3A] text-xs">drxdesign.github.io</span>
+          <span class="text-[#8A8A8A] text-xs">drxdesign.github.io</span>
         </div>
       </div>
 
@@ -115,15 +115,15 @@ import SocialLinks from './SocialLinks.astro';
         <div class="flex gap-3 mt-2">
           <div class="stat-card text-center min-w-[88px]">
             <div class="text-2xl font-bold text-white leading-none">3+</div>
-            <div class="text-[11px] text-[#5A5A5A] mt-1 leading-tight">Years<br/>Experience</div>
+            <div class="text-[11px] text-[#8A8A8A] mt-1 leading-tight">Years<br/>Experience</div>
           </div>
           <div class="stat-card text-center min-w-[88px]">
             <div class="text-2xl font-bold text-white leading-none">20+</div>
-            <div class="text-[11px] text-[#5A5A5A] mt-1 leading-tight">Projects<br/>Delivered</div>
+            <div class="text-[11px] text-[#8A8A8A] mt-1 leading-tight">Projects<br/>Delivered</div>
           </div>
           <div class="stat-card text-center min-w-[88px]">
             <div class="text-2xl font-bold text-accent leading-none">100%</div>
-            <div class="text-[11px] text-[#5A5A5A] mt-1 leading-tight">Client<br/>Satisfaction</div>
+            <div class="text-[11px] text-[#8A8A8A] mt-1 leading-tight">Client<br/>Satisfaction</div>
           </div>
         </div>
       </div>
@@ -135,10 +135,8 @@ import SocialLinks from './SocialLinks.astro';
       <div class="w-6 h-10 rounded-full border border-[#1A1A1A] flex items-start justify-center p-1.5">
         <div class="w-1 h-2 rounded-full bg-accent" style="animation: float 1.6s ease-in-out infinite;"></div>
       </div>
-      <span class="text-[#3A3A3A] text-xs tracking-widest uppercase">Scroll to explore</span>
+      <span class="text-[#8A8A8A] text-xs tracking-widest uppercase">Scroll to explore</span>
     </div>
-  </div>
-</section>
   </div>
 </section>
 
@@ -160,11 +158,12 @@ import SocialLinks from './SocialLinks.astro';
     }
     setTimeout(type, deleting ? 45 : 80);
   }
-  setTimeout(type, 600);
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion) setTimeout(type, 600);
 
   // ---- Particles ----
   const container = document.getElementById('particles')!;
-  for (let i = 0; i < 16; i++) {
+  for (let i = 0; !reduceMotion && i < 16; i++) {
     const p = document.createElement('div');
     p.classList.add('particle');
     p.setAttribute('aria-hidden', 'true');
