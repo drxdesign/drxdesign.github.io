@@ -5,7 +5,7 @@ const projects = [
     title: 'Dashboard UI',
     desc: 'A clean and modern analytics dashboard designed for data-heavy platforms. Focused on readability and fast scanning.',
     tags: ['UI/UX', 'Figma'],
-    href: '#',
+    href: '', // TODO: live project or case-study URL
     year: '2024',
     mockup: 'dashboard',
   },
@@ -14,7 +14,7 @@ const projects = [
     title: 'Digital Agency Website',
     desc: 'A full responsive website for a digital agency built with Astro.js. Includes animations and custom CMS integration.',
     tags: ['Astro.js', 'Tailwind CSS'],
-    href: '#',
+    href: '', // TODO: live project or case-study URL
     year: '2024',
     mockup: 'agency',
   },
@@ -23,7 +23,7 @@ const projects = [
     title: 'E-commerce Store',
     desc: 'A minimal, conversion-focused e-commerce store with a smooth shopping experience and product configurator.',
     tags: ['Astro.js', 'Tailwind CSS'],
-    href: '#',
+    href: '', // TODO: live project or case-study URL
     year: '2024',
     mockup: 'ecommerce',
   },
@@ -45,22 +45,26 @@ const projects = [
           style="font-size: clamp(1.8rem, 4vw, 3rem);">
         Selected projects
       </h2>
+      {false && ( /* enable when there is an "all work" page */
       <a href="#" class="reveal delay-200 btn-ghost text-sm whitespace-nowrap">
         View all work
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
           <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
         </svg>
       </a>
+      )}
     </div>
 
     <!-- Projects -->
     <ul class="grid md:grid-cols-3 gap-5 list-none p-0" role="list">
-      {projects.map(({ number, title, desc, tags, href, year, mockup }, i) => (
+      {projects.map(({ number, title, desc, tags, href, year, mockup }, i) => {
+        const Card = href ? 'a' : 'div';
+        return (
         <li class={`reveal delay-${(i + 1) * 100}`}>
-          <a
-            href={href}
+          <Card
+            href={href || undefined}
             class="project-card block group"
-            aria-label={`${title} — ${desc}`}
+            style={href ? undefined : 'cursor: default'}
           >
             <!-- Preview -->
             <div class="relative h-52 overflow-hidden" aria-hidden="true">
@@ -162,7 +166,7 @@ const projects = [
 
               <!-- Year badge -->
               <div class="absolute top-3 right-3">
-                <span class="text-[10px] text-[#5A5A5A] bg-[#0C0C0C]/80 backdrop-blur-sm px-2 py-1 rounded-md border border-[#1A1A1A]">
+                <span class="text-[10px] text-[#8A8A8A] bg-[#0C0C0C]/80 backdrop-blur-sm px-2 py-1 rounded-md border border-[#1A1A1A]">
                   {year}
                 </span>
               </div>
@@ -172,22 +176,23 @@ const projects = [
             <div class="p-5">
               <div class="flex items-start justify-between gap-3 mb-2">
                 <h3 class="text-[#F2F2F2] font-semibold text-base leading-tight">{title}</h3>
-                <span class="card-arrow flex-shrink-0">
+                {href && <span class="card-arrow flex-shrink-0">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
                   </svg>
-                </span>
+                </span>}
               </div>
-              <p class="text-[#5A5A5A] text-xs leading-relaxed mb-4">{desc}</p>
+              <p class="text-[#8A8A8A] text-xs leading-relaxed mb-4">{desc}</p>
               <ul class="flex gap-1.5 flex-wrap list-none p-0" role="list" aria-label="Technologies">
                 {tags.map(tag => (
                   <li><span class="tag-chip">{tag}</span></li>
                 ))}
               </ul>
             </div>
-          </a>
+          </Card>
         </li>
-      ))}
+        );
+      })}
     </ul>
   </div>
 </section>
