@@ -1,9 +1,9 @@
 /* Depth and motion layer. Decorative only; content works without it. */
-.floor{position:absolute;inset:62% 0 0;perspective:420px;overflow:hidden;pointer-events:none}
+.floor{position:absolute;inset:76% 0 0;perspective:420px;overflow:hidden;pointer-events:none}
 .floor-grid{position:absolute;left:-50%;width:200%;top:0;height:220%;transform-origin:top;transform:rotateX(68deg);
-  background-image:linear-gradient(rgba(159,228,90,.28) 1px,transparent 1px),linear-gradient(90deg,rgba(159,228,90,.28) 1px,transparent 1px);
+  background-image:linear-gradient(rgba(159,228,90,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(159,228,90,.18) 1px,transparent 1px);
   background-size:56px 56px;animation:floor 4s linear infinite;
-  -webkit-mask-image:linear-gradient(transparent,#000 8%,#000 40%,transparent 75%);mask-image:linear-gradient(transparent,#000 8%,#000 40%,transparent 75%)}
+  -webkit-mask-image:linear-gradient(transparent,#000 30%,transparent 80%);mask-image:linear-gradient(transparent,#000 30%,transparent 80%)}
 @keyframes floor{to{background-position:0 56px,0 0}}
 
 .rise{perspective:700px}
