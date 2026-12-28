@@ -33,6 +33,18 @@ _Crafted with precision · Animated with intent · Built to impress_
 
 ---
 
+## 🎬 Demo
+
+<div align="center">
+
+<a href="docs/demo.mp4"><img src="docs/demo.gif" alt="Screen recording of the portfolio: a layered 3D portrait that follows the pointer, then project cards that tilt on hover" width="100%" /></a>
+
+[Watch the full-quality video](docs/demo.mp4)
+
+</div>
+
+---
+
 ## ✦ Built With
 
 <div align="center">
@@ -41,7 +53,6 @@ _Crafted with precision · Animated with intent · Built to impress_
 | --------------------------------------------------------------------------- | ------------------------------------------- | ------- | --------------------- |
 | <img src="https://astro.build/favicon.svg" width="20" />                    | [**Astro.js**](https://astro.build)         | `6.x`   | Static site framework |
 | <img src="https://tailwindcss.com/favicons/favicon-32x32.png" width="20" /> | [**Tailwind CSS**](https://tailwindcss.com) | `4.x`   | Utility-first styling |
-| <img src="https://gsap.com/favicon.ico" width="20" />                       | **GSAP**                                    | `3.x`   | Scroll & motion       |
 | <img src="https://pages.github.com/images/favicon.ico" width="20" />        | **GitHub Pages**                            | —       | Hosting & deployment  |
 
 </div>
@@ -51,15 +62,16 @@ _Crafted with precision · Animated with intent · Built to impress_
 ## ✨ Features
 
 ```
-  ◆  Typing animation              — Hero headline cycles through roles
-  ◆  Scroll-reveal animations      — Sections fade in on scroll
-  ◆  Animated skill bars           — Progress fills on intersection
-  ◆  Floating particles            — Ambient hero atmosphere
-  ◆  Sticky navbar                 — Highlights active section
-  ◆  Mobile slide-in menu          — Smooth full-screen overlay
-  ◆  Working contact form          — Sends directly to email via Formspree
-  ◆  Fully responsive              — Pixel-perfect on all screen sizes
-  ◆  Static output                 — Zero JS runtime, blazing fast
+  ◆  Layered 3D portrait           — Tilts with the mouse, closes up on scroll
+  ◆  Perspective floor grid        — Moving depth behind the hero
+  ◆  3D headline entrance          — Lines swing into place on load
+  ◆  Tilting project cards         — Soft light follows the cursor
+  ◆  Typing animation              — Cycles through roles
+  ◆  Scroll-reveal animations      — Sections rise in on scroll
+  ◆  Pause motion button           — Reduced-motion settings are respected
+  ◆  Mobile slide-in menu          — Full-screen overlay
+  ◆  Contact form                  — Uses Formspree (add your form ID first)
+  ◆  Static output                 — Small scripts, no UI framework
 ```
 
 ---
@@ -68,7 +80,7 @@ _Crafted with precision · Animated with intent · Built to impress_
 
 ### Prerequisites
 
-- **Node.js** `v18+`
+- **Node.js** `v22.12+`
 - **npm** or **pnpm**
 
 ### Install & Run
@@ -103,14 +115,14 @@ drxdesign.github.io/
 │
 ├── 📂 public/
 │   ├── favicon.svg           — Site icon
-│   ├── cv.pdf                ← Add your CV here
+│   ├── cv.pdf                ← Add your CV, then set hasCv in Navbar.astro
 │   ├── profile.jpg           ← Add your photo here
 │   └── preview.png           ← Add your preview image here
 │
 ├── 📂 src/
 │   ├── 📂 components/
 │   │   ├── Navbar.astro      — Sticky nav + mobile menu
-│   │   ├── Hero.astro        — Typing animation + particles
+│   │   ├── Hero.astro        — Typing animation + 3D portrait
 │   │   ├── About.astro       — Skills bars (scroll-animated)
 │   │   ├── Work.astro        — Project cards with mockups
 │   │   ├── Contact.astro     — Form wired to Formspree
@@ -124,9 +136,11 @@ drxdesign.github.io/
 │   │   └── index.astro       — Main page entry point
 │   │
 │   ├── 📂 scripts/
+│   │   ├── depth.ts          — 3D tilt + pause motion
 │   │   └── scrollReveal.ts   — IntersectionObserver reveal
 │   │
 │   └── 📂 styles/
+│       ├── depth.css         — 3D and motion styles
 │       └── global.css        — Global styles + Tailwind theme
 │
 ├── astro.config.mjs           — Astro configuration
