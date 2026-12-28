@@ -80,7 +80,7 @@ _Crafted with precision · Animated with intent · Built to impress_
 
 ### Prerequisites
 
-- **Node.js** `v22.12+`
+- **Node.js** `v22.23.4+`
 - **npm** or **pnpm**
 
 ### Install & Run
